@@ -19,6 +19,7 @@ The project was built with **Laravel 13**, **Laravel Breeze**, **Tailwind CSS** 
 - [Configuration](#configuration)
 - [Demo Accounts](#demo-accounts)
 - [Walkthrough](#walkthrough)
+- [Code Submission Guide](#code-submission-guide)
 - [Database Schema](#database-schema)
 - [Running the Tests](#running-the-tests)
 - [Troubleshooting](#troubleshooting)
@@ -189,13 +190,38 @@ Herd serves every folder inside its **Herd folder** as a website at `http://<fol
 | macOS | `~/Herd` |
 | Windows | `%USERPROFILE%\Herd` (for example `C:\Users\you\Herd`) |
 
-### 1. Clone the project into the Herd folder
+### 1. Get the project into the Herd folder
+
+Use **one** of these three options. All of them should end with a folder named **`upd-pawrtal`** inside your Herd folder.
+
+**Option A: Clone with HTTPS** (easiest, no setup needed)
+
+```bash
+cd ~/Herd                     # Windows: cd %USERPROFILE%\Herd
+git clone https://github.com/germanica-1/upd-pawrtal.git
+cd upd-pawrtal
+```
+
+**Option B: Clone with SSH** (only if you have an SSH key added to your GitHub account)
 
 ```bash
 cd ~/Herd                     # Windows: cd %USERPROFILE%\Herd
 git clone git@github.com:germanica-1/upd-pawrtal.git
 cd upd-pawrtal
 ```
+
+**Option C: Download ZIP** (no Git needed)
+
+1. On the [repository page](https://github.com/germanica-1/upd-pawrtal), click **Code → Download ZIP**.
+2. Extract the ZIP into your Herd folder. It extracts as **`upd-pawrtal-main`**.
+3. **Rename the folder to `upd-pawrtal`.** Herd names the site after the folder, so without renaming the site is `http://upd-pawrtal-main.test` and `APP_URL` in `.env` won't match.
+4. Open a terminal inside the folder:
+
+```bash
+cd ~/Herd/upd-pawrtal         # Windows: cd %USERPROFILE%\Herd\upd-pawrtal
+```
+
+> A ZIP download is a one-time copy. It can't receive updates with `git pull`, so download a new ZIP when the project changes.
 
 ### 2. Install PHP and JavaScript dependencies
 
@@ -211,7 +237,7 @@ cp .env.example .env          # Windows (Command Prompt): copy .env.example .env
 php artisan key:generate
 ```
 
-`.env.example` already uses SQLite and sets `APP_URL=http://upd-pawrtal.test`. If you cloned into a folder with a different name, change `APP_URL` to `http://<your-folder-name>.test`.
+`.env.example` already uses SQLite and sets `APP_URL=http://upd-pawrtal.test`. If your project folder has a different name (for example `upd-pawrtal-main` from a ZIP download), change `APP_URL` to `http://<your-folder-name>.test`.
 
 ### 4. Create the database and load the demo data
 
@@ -248,11 +274,10 @@ Go to **http://upd-pawrtal.test** and sign in with one of the [demo accounts](#d
 
 ## Installation without Herd (Linux)
 
-Herd is only available for Windows and macOS. On Linux, install PHP and Composer with [php.new](https://php.new) (Laravel's recommended installer) or your package manager, then follow the same steps and use Laravel's built-in server:
+Herd is only available for Windows and macOS. On Linux, install PHP and Composer with [php.new](https://php.new) (Laravel's recommended installer) or your package manager. Get the code with any of the three options in [step 1](#1-get-the-project-into-the-herd-folder) (HTTPS, SSH or ZIP), placed in any folder, then use Laravel's built-in server:
 
 ```bash
-git clone git@github.com:germanica-1/upd-pawrtal.git
-cd upd-pawrtal
+cd upd-pawrtal                # the cloned or extracted project folder
 composer install
 npm install
 cp .env.example .env
@@ -345,6 +370,21 @@ Show the role-based login and the campus animal slideshow. Mention that self-reg
 2. **Roles, Locations, Report Types, Vet Clinics**: show, edit and delete on each table.
 3. Delete an animal, a report and a health record.
 4. Try deleting the *Sighting* report type to show that categories still in use are protected.
+
+---
+
+## Code Submission Guide
+
+Where to find each item for the course's code submission bin:
+
+| # | Item | File(s) |
+|---|---|---|
+| 5 | Migration | `database/migrations/2026_10_26_155010_create_pets_table.php` (others in the same folder) |
+| 6 | Controller (show, edit, update, destroy + all functions) | `app/Http/Controllers/PetController.php` |
+| 7 | Model (fillable + relationships) | `app/Models/Pet.php` |
+| 8 | Views (archive file) | Zip the `resources/views/` folder (e.g. `animals/index.blade.php`) |
+| 9 | Routes | `routes/web.php` |
+| 10 | Custom feature: Reports & Analytics + CSV export | Controller `app/Http/Controllers/AnalyticsController.php`; models `app/Models/Pet.php`, `Report.php`, `HealthRecord.php`; view `resources/views/analytics/index.blade.php` |
 
 ---
 
