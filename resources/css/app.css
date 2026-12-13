@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .page { @apply max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 space-y-6; }
+    .card { @apply bg-white shadow-sm sm:rounded-lg p-6 text-gray-900; }
+    .page-title { @apply font-semibold text-xl text-gray-800 leading-tight; }
+    .label { @apply block text-sm font-medium text-gray-700; }
+    .input { @apply mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-600 focus:ring-green-600; }
+    .error { @apply mt-1 text-sm text-red-600; }
+    .btn { @apply inline-flex items-center px-4 py-2 bg-green-700 text-white text-sm font-medium rounded-md hover:bg-green-800; }
+    .btn-secondary { @apply inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50; }
+    .link { @apply text-green-700 underline hover:text-green-900; }
+    .link-danger { @apply text-red-600 underline hover:text-red-800; }
+    .table { @apply min-w-full divide-y divide-gray-200 text-sm; }
+    .table th { @apply px-4 py-3 text-left font-semibold text-gray-600 bg-gray-50; }
+    .table td { @apply px-4 py-3 border-t border-gray-100 align-top whitespace-nowrap; }
+    .table td.wrap { @apply whitespace-normal min-w-[16rem]; }
+    .badge { @apply inline-block px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700; }
+    .badge-green { @apply bg-green-100 text-green-800; }
+    .badge-yellow { @apply bg-yellow-100 text-yellow-800; }
+    .badge-red { @apply bg-red-100 text-red-700; }
+    .badge-blue { @apply bg-blue-100 text-blue-700; }
+    .detail { @apply grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm; }
+    .detail dt { @apply font-medium text-gray-500; }
+    .detail dd { @apply text-gray-900; }
+}
