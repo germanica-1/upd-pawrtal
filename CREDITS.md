@@ -22,6 +22,6 @@ Files: `database/seeders/photos/*.jpg` (copied to `storage/app/public/pets/` whe
 
 License texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-`public/images/login-hero.jpg` (login page image) is a World Animal Day graphic by **CAPWA UP** (Community Animals Partners and Welfare Advocates UP), added by the project team.
+`public/images/login-hero.jpg` (login page photo of two campus cats) was provided by the project team.
 
 `public/images/logo.svg` (paw logo) was drawn for this project.

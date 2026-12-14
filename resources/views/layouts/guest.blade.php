@@ -18,11 +18,11 @@
     </head>
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen lg:landscape:grid lg:landscape:grid-cols-3 bg-green-50">
-            {{-- Phones/tablets: 3:2 banner above the form. Large landscape screens: full-height side panel, cropped at 15% from the left so the text stays visible. --}}
+            {{-- Phones/tablets: 3:2 banner above the form. Large landscape screens: full-height side panel. Cropped toward the lower part of the photo where the cats are. --}}
             <section class="relative overflow-hidden bg-green-950 aspect-[3/2] max-h-[33vh] sm:max-h-[45vh] w-full lg:landscape:col-span-2 lg:landscape:aspect-auto lg:landscape:max-h-none">
                 <img src="{{ asset('images/login-hero.jpg') }}"
-                     alt="World Animal Day: Some familiar faces don't sit in classrooms. Meet some of the animals who share our campus with us."
-                     class="absolute inset-0 h-full w-full object-cover lg:landscape:object-[15%_center]">
+                     alt="Two campus cats, a tortoiseshell and a calico, eating food set out on banana leaves."
+                     class="absolute inset-0 h-full w-full object-cover object-[50%_75%]">
             </section>
 
             <div class="flex flex-col justify-center items-center px-4 py-6 sm:py-10">

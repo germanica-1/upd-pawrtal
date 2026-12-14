@@ -52,7 +52,7 @@ Paw-rtal puts this information in one system with role-based access:
 ### Login and Authentication
 - Login, registration, password reset and profile pages (Laravel Breeze).
 - New accounts that register themselves get the **Viewer** role automatically.
-- Login page with a World Animal Day campus image. It appears as a side panel on large screens and a banner above the form on phones and tablets.
+- Login page with a photo of two campus cats. It appears as a side panel on large screens and a banner above the form on phones and tablets.
 
 ### Animal Directory
 - Photo cards for every registered animal, with animal IDs like `ANI-0001`.
@@ -478,5 +478,5 @@ The feature tests in `tests/Feature/` cover login and registration (Breeze), rol
 ## Credits
 
 - Demo animal photos come from **Wikimedia Commons** under CC0, CC BY 2.0 and CC BY-SA 4.0 licenses. Each photo's author and license is listed in [`CREDITS.md`](CREDITS.md).
-- Login page graphic (World Animal Day) by **CAPWA UP** (Community Animals Partners and Welfare Advocates UP).
+- Login page photo (`public/images/login-hero.jpg`) provided by the project team.
 - Developed for **LIS 161** at the **UP School of Library and Information Studies**, 2nd semester, AY 2025–2026.
