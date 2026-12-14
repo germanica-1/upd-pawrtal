@@ -142,13 +142,13 @@ class DatabaseSeeder extends Seeder
         $reports = [
             [1, 2, 1, 1, '2026-12-13 22:30', 'Resting near the library.', 'Validated'],
             [2, 2, 4, 2, '2026-12-12 22:30', 'Brownie is limping on the front left leg.', 'Pending'],
-            [3, 3, 1, 3, '2026-11-11 22:30', 'Pusa seen eating near Palma Hall.', 'Validated'],
-            [null, 4, 7, 4, '2026-10-10 22:30', 'Possibly Tisoy seen outside campus.', 'Rejected'],
+            [3, 3, 1, 3, '2026-11-11 22:30', 'Pol seen eating near Palma Hall.', 'Validated'],
+            [8, 4, 7, 4, '2026-10-10 22:30', 'Possibly Choco seen outside campus.', 'Rejected'],
             [5, 3, 6, 5, '2026-11-09 22:30', 'Chichay not seen for 3 days.', 'Validated'],
             [6, 4, 2, 7, '2026-09-08 22:30', 'Fed Bantay with dry food.', 'Validated'],
-            [10, 4, 5, 1, '2026-12-04 22:30', 'Snow is sneezing a lot.', 'Pending'],
+            [10, 4, 5, 1, '2026-12-04 22:30', 'Persia is sneezing a lot.', 'Pending'],
             [7, 2, 3, 6, '2026-08-07 22:30', 'Mingming looks healthy and active.', 'Validated'],
-            [null, 1, 1, 2, '2026-07-03 22:30', 'Tiger spotted at AS Steps.', 'Validated'],
+            [1, 1, 1, 2, '2026-07-03 22:30', 'Banlag spotted at AS Steps.', 'Validated'],
             [null, 5, 4, 1, '2026-12-14 16:56', 'May black dog po sa may kalsada sa may sunken garden na mukhang nasagasaan. nasa gilid lang po siya ng kalsada and mahinang umiiyak', 'Pending'],
         ];
 
