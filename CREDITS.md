@@ -2,7 +2,7 @@
 
 The demo animal photos come from Wikimedia Commons. They were resized to 800px and are used under the licenses below. The animals' names and details in the app are made-up demo data, not the real animals in the photos.
 
-Files: `database/seeders/photos/*.jpg` (copied to `storage/app/public/pets/` when seeding). `public/images/login-hero.jpg` is a copy of `ming.jpg`.
+Files: `database/seeders/photos/*.jpg` (copied to `storage/app/public/pets/` when seeding).
 
 | File | Source | Author | License |
 |---|---|---|---|
@@ -22,6 +22,6 @@ Files: `database/seeders/photos/*.jpg` (copied to `storage/app/public/pets/` whe
 
 License texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-`public/images/login-hero2.jpg` to `login-hero8.jpg` (login page slideshow) are World Animal Day graphics by **CAPWA UP** (Community Animals Partners and Welfare Advocates UP), added by the project team.
+`public/images/login-hero.jpg` (login page image) is a World Animal Day graphic by **CAPWA UP** (Community Animals Partners and Welfare Advocates UP), added by the project team.
 
 `public/images/logo.svg` (paw logo) was drawn for this project.
