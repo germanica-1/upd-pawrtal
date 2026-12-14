@@ -325,19 +325,6 @@ DB_PASSWORD=
 
 Then run `php artisan migrate:fresh --seed`.
 
-### Sharing your data with teammates
-
-The database and uploaded photos are **not** in the repository. A fresh clone only gets the data built into the seeder. To give a teammate the animals, reports and accounts you entered, send them these two items (SQLite only):
-
-| Copy from your project | To the same place in theirs |
-| --- | --- |
-| `database/database.sqlite` | `database/database.sqlite` |
-| `storage/app/public/` (the `pets/` and `reports/` folders) | `storage/app/public/` |
-
-Their project must already be set up (steps 1 to 6 above). Then they run `php artisan migrate` to apply any newer migrations, and their site shows your data. Back up their own `database.sqlite` first if they want to keep it.
-
-Do **not** run `php artisan migrate:fresh --seed` after copying, because it replaces everything with the seeder data and deletes the uploaded photos.
-
 ---
 
 ## Demo Accounts
