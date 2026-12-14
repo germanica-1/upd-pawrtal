@@ -49,7 +49,7 @@ class ReportController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $data = $request->validate($this->rules());
+        $data = Location::resolveFormChoice($request->validate($this->rules()));
         $data['USER_ID'] = $request->user()->id;
         $data['REP_Status'] = 'Pending';
 
@@ -89,7 +89,7 @@ class ReportController extends Controller
     public function update(Request $request, string $id): RedirectResponse
     {
         $report = Report::findOrFail($id);
-        $data = $request->validate([...$this->rules(), 'REP_Status' => ['required', Rule::in(Report::STATUSES)]]);
+        $data = Location::resolveFormChoice($request->validate([...$this->rules(), 'REP_Status' => ['required', Rule::in(Report::STATUSES)]]));
 
         if ($request->hasFile('REP_Photo')) {
             if ($report->REP_Photo) {
@@ -133,7 +133,8 @@ class ReportController extends Controller
         return [
             'TYPE_ID' => ['required', 'exists:report_types,TYPE_ID'],
             'ANI_ID' => ['nullable', 'exists:pets,ANI_ID'],
-            'LOC_ID' => ['required', 'exists:locations,LOC_ID'],
+            'LOC_ID' => ['required', request('LOC_ID') === 'new' ? 'in:new' : 'exists:locations,LOC_ID'],
+            'new_location' => ['nullable', 'required_if:LOC_ID,new', 'string', 'max:100'],
             'REP_Date' => ['required', 'date', 'before_or_equal:now'],
             'REP_Details' => ['required', 'string', 'max:5000'],
             'REP_Photo' => ['nullable', 'image', 'max:4096'],

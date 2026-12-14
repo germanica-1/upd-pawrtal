@@ -52,7 +52,7 @@ Paw-rtal puts this information in one system with role-based access:
 ### Login and Authentication
 - Login, registration, password reset and profile pages (Laravel Breeze).
 - New accounts that register themselves get the **Viewer** role automatically.
-- Login page with a crossfading photo slideshow of campus animals. It appears as a side panel on large screens and a banner on phones and tablets, and pauses while the user types.
+- Login page with a World Animal Day campus image. It appears as a side panel on large screens and a banner above the form on phones and tablets.
 
 ### Animal Directory
 - Photo cards for every registered animal, with animal IDs like `ANI-0001`.
@@ -68,11 +68,13 @@ Paw-rtal puts this information in one system with role-based access:
 
 ### Add and Edit Animals
 - Register a new animal with a photo upload.
+- Pick a campus location, or choose **+ Add new location…** to type a new one. It is saved to the locations table on submit, and a name that already exists is reused instead of duplicated.
 - Update any detail, replace the photo, or change the animal's status.
 
 ### Reports Module
 - Report form with seven categories: **Sighting, Feeding, Health Observation, Injury, Illness, Lost, Found**.
 - Optional photo attachment, report date and time, campus location and the animal (if known).
+- If the place is not listed, choose **+ Add new location…** in the location dropdown and type its name. The location is added to the database when the report is submitted.
 - Validation workflow: **Pending → Validated / Rejected**, set by volunteers and admins.
 - Viewers see only their own reports. Volunteers and admins can see, filter and manage all of them.
 
@@ -104,6 +106,7 @@ Paw-rtal puts this information in one system with role-based access:
 | Health records (add, view, edit) | | ✅ | ✅ |
 | Reports and Analytics, CSV export | | ✅ | ✅ |
 | Delete animals, reports and health records | | | ✅ |
+| Add a new location from the report or animal form | ✅ | ✅ | ✅ |
 | Manage users, roles, locations, report types, vet clinics | | | ✅ |
 
 **Volunteer** stands for the authorized organization representatives (for example CAPWA UP or FOCA UP members). **Viewer** is for students, staff, faculty and visitors.
@@ -152,19 +155,20 @@ upd-pawrtal/
 │   └── seeders/
 │       ├── DatabaseSeeder.php               # Demo roles, users, animals, health records, reports
 │       └── photos/                          # Demo animal photos copied into storage when seeding
-├── public/images/                           # Logo and login slideshow images
+├── public/images/                           # Logo and login page image
 ├── resources/
 │   ├── css/app.css                          # Tailwind + shared classes (.card, .btn, .table, ...)
 │   └── views/
-│       ├── layouts/                         # app (sidebar), guest (login + slideshow), navigation
+│       ├── layouts/                         # app (sidebar), guest (login + image), navigation
 │       ├── animals/                         # index (directory), show (profile), create, edit, _form
 │       ├── reports/                         # index, show, create, edit (validate), _form
 │       ├── health-records/                  # index, show, create, edit, _form
 │       ├── analytics/index.blade.php        # Reports and Analytics page
+│       ├── components/location-select.blade.php  # Location dropdown with "+ Add new location…"
 │       ├── dashboard.blade.php
 │       └── users/, role/, locations/, report-types/, vet-clinics/
 ├── routes/web.php                           # All routes, grouped by role
-├── tests/Feature/RoleAccessTest.php         # Role access, search, reports, validation, CSV tests
+├── tests/Feature/RoleAccessTest.php         # Role access, search, reports, validation, new locations, CSV tests
 └── CREDITS.md                               # Image sources and licenses
 ```
 
@@ -349,7 +353,7 @@ php artisan migrate:fresh --seed
 A suggested order for presenting the system:
 
 ### 1. Login page
-Show the role-based login and the campus animal slideshow. Mention that self-registered accounts become Viewers.
+Show the role-based login page. Mention that self-registered accounts become Viewers.
 
 ### 2. As a Viewer (`viewer@up.edu.ph`)
 1. **Dashboard**: the summary cards and "My Recent Reports".
@@ -359,7 +363,7 @@ Show the role-based login and the campus animal slideshow. Mention that self-reg
 5. Open `/analytics` in the address bar to show that Viewers get **403 Forbidden**.
 
 ### 3. As a Volunteer (`volunteer@up.edu.ph`)
-1. **Animal Directory → Register Animal**: add a new animal with a photo.
+1. **Animal Directory → Register Animal**: add a new animal with a photo. In **Campus Location**, choose **+ Add new location…** and type a new place to show that it is added on the spot.
 2. **Edit / Change Status**: change it to *Under Treatment*.
 3. **Add Health Record**: mark vaccinated and neutered, and add treatment details.
 4. **Reports**: find the Viewer's report, click **Edit / Validate** and set it to **Validated**.
@@ -429,7 +433,7 @@ Column names follow the project's ERD (`ANI_`, `REP_`, `HLT_`, `LOC_`, `TYPE_`, 
 php artisan test
 ```
 
-The feature tests in `tests/Feature/` cover login and registration (Breeze), role access for every role, search by animal ID, age calculation, report submission and ownership, report validation, and the CSV export. They use an in-memory SQLite database and a fake storage disk, so they do not touch your data.
+The feature tests in `tests/Feature/` cover login and registration (Breeze), role access for every role, search by animal ID, age calculation, report submission and ownership, report validation, adding new locations from the forms, and the CSV export. They use an in-memory SQLite database and a fake storage disk, so they do not touch your data.
 
 ---
 
@@ -456,7 +460,6 @@ The feature tests in `tests/Feature/` cover login and registration (Breeze), rol
 - **The population trend** counts registrations over time. Animals that leave campus or are deleted are not subtracted from earlier months.
 - **Emails are not sent** by default (`MAIL_MAILER=log`).
 - **Feeding logs, monitoring logs and a campus map**, described in the project proposal, are not implemented.
-- On large screens, the login slideshow crops the sides of wide images, so the headline of the "Small choices…" graphic is partly cut off.
 - `php artisan migrate:fresh --seed` deletes all uploaded photos, because it rebuilds the demo data from scratch.
 
 ---
@@ -475,5 +478,5 @@ The feature tests in `tests/Feature/` cover login and registration (Breeze), rol
 ## Credits
 
 - Demo animal photos come from **Wikimedia Commons** under CC0, CC BY 2.0 and CC BY-SA 4.0 licenses. Each photo's author and license is listed in [`CREDITS.md`](CREDITS.md).
-- Login slideshow graphics (World Animal Day) by **CAPWA UP** (Community Animals Partners and Welfare Advocates UP).
+- Login page graphic (World Animal Day) by **CAPWA UP** (Community Animals Partners and Welfare Advocates UP).
 - Developed for **LIS 161** at the **UP School of Library and Information Studies**, 2nd semester, AY 2025–2026.

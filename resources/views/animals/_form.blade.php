@@ -40,13 +40,7 @@
 
     <div>
         <label for="LOC_ID" class="label">Campus Location</label>
-        <select name="LOC_ID" id="LOC_ID" class="input">
-            <option value="">—</option>
-            @foreach ($locations as $location)
-                <option value="{{ $location->LOC_ID }}" @selected(old('LOC_ID', $pet?->LOC_ID) == $location->LOC_ID)>{{ $location->LOC_Name }}</option>
-            @endforeach
-        </select>
-        @error('LOC_ID') <p class="error">{{ $message }}</p> @enderror
+        <x-location-select :locations="$locations" :selected="$pet?->LOC_ID" />
     </div>
 
     <div>

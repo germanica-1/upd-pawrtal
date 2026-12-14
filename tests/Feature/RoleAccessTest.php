@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Location;
 use App\Models\Pet;
 use App\Models\Report;
 use App\Models\User;
@@ -75,6 +76,48 @@ it('lets volunteers validate a report', function () {
     ])->assertRedirect();
 
     expect($report->fresh()->REP_Status)->toBe('Validated');
+});
+
+it('adds a new location from the report form', function () {
+    $this->actingAs($this->viewer)->post('/reports', [
+        'TYPE_ID' => 1,
+        'LOC_ID' => 'new',
+        'new_location' => 'Main Library steps',
+        'REP_Date' => now()->subHour()->format('Y-m-d\TH:i'),
+        'REP_Details' => 'Dog resting by the entrance.',
+    ])->assertRedirect();
+
+    $location = Location::where('LOC_Name', 'Main Library steps')->sole();
+    expect(Report::latest('REP_ID')->first()->LOC_ID)->toBe($location->LOC_ID);
+});
+
+it('reuses an existing location when the new name matches', function () {
+    $existing = Location::first();
+    $count = Location::count();
+
+    $this->actingAs($this->volunteer)->post('/animals', [
+        'ANI_Name' => 'Bantay Jr',
+        'ANI_Species' => 'Dog',
+        'ANI_Status' => 'Healthy',
+        'LOC_ID' => 'new',
+        'new_location' => '  '.strtoupper($existing->LOC_Name).' ',
+    ])->assertRedirect();
+
+    expect(Location::count())->toBe($count)
+        ->and(Pet::where('ANI_Name', 'Bantay Jr')->sole()->LOC_ID)->toBe($existing->LOC_ID);
+});
+
+it('requires a name when adding a new location', function () {
+    $count = Location::count();
+
+    $this->actingAs($this->viewer)->post('/reports', [
+        'TYPE_ID' => 1,
+        'LOC_ID' => 'new',
+        'REP_Date' => now()->subHour()->format('Y-m-d\TH:i'),
+        'REP_Details' => 'Cat by the gate.',
+    ])->assertSessionHasErrors('new_location');
+
+    expect(Location::count())->toBe($count);
 });
 
 it('exports analytics as CSV', function () {

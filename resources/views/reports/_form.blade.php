@@ -24,13 +24,7 @@
 
     <div>
         <label for="LOC_ID" class="label">Location *</label>
-        <select name="LOC_ID" id="LOC_ID" class="input" required>
-            <option value="">Choose…</option>
-            @foreach ($locations as $location)
-                <option value="{{ $location->LOC_ID }}" @selected(old('LOC_ID', $report?->LOC_ID) == $location->LOC_ID)>{{ $location->LOC_Name }}</option>
-            @endforeach
-        </select>
-        @error('LOC_ID') <p class="error">{{ $message }}</p> @enderror
+        <x-location-select :locations="$locations" :selected="$report?->LOC_ID" required placeholder="Choose…" />
     </div>
 
     <div>

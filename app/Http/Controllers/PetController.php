@@ -59,7 +59,7 @@ class PetController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $data = $request->validate($this->rules());
+        $data = Location::resolveFormChoice($request->validate($this->rules()));
         $data['USER_ID'] = $request->user()->id;
         $data['ANI_RegistrationDate'] ??= now()->toDateString();
 
@@ -98,7 +98,7 @@ class PetController extends Controller
     public function update(Request $request, string $id): RedirectResponse
     {
         $pet = Pet::findOrFail($id);
-        $data = $request->validate($this->rules());
+        $data = Location::resolveFormChoice($request->validate($this->rules()));
 
         if ($request->hasFile('ANI_Photo')) {
             if ($pet->ANI_Photo) {
@@ -146,7 +146,8 @@ class PetController extends Controller
             'ANI_Description' => ['nullable', 'string', 'max:2000'],
             'ANI_Status' => ['required', Rule::in(Pet::STATUSES)],
             'ANI_RegistrationDate' => ['nullable', 'date'],
-            'LOC_ID' => ['nullable', 'exists:locations,LOC_ID'],
+            'LOC_ID' => ['nullable', request('LOC_ID') === 'new' ? 'in:new' : 'exists:locations,LOC_ID'],
+            'new_location' => ['nullable', 'required_if:LOC_ID,new', 'string', 'max:100'],
             'ANI_Photo' => ['nullable', 'image', 'max:4096'],
         ];
     }
