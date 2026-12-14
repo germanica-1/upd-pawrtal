@@ -18,7 +18,7 @@ it('lets every role see the dashboard and animal directory', function (string $e
     $user = User::where('email', $email)->first();
 
     $this->actingAs($user)->get('/dashboard')->assertOk();
-    $this->actingAs($user)->get('/animals')->assertOk()->assertSee('Ming');
+    $this->actingAs($user)->get('/animals')->assertOk()->assertSee('Banlag');
     $this->actingAs($user)->get('/animals/'.Pet::first()->ANI_ID)->assertOk();
 })->with(['admin@up.edu.ph', 'volunteer@up.edu.ph', 'viewer@up.edu.ph']);
 
@@ -40,10 +40,12 @@ it('lets admins open every resource index', function (string $uri) {
 })->with(['/users', '/roles', '/locations', '/report-types', '/vet-clinics', '/health-records', '/reports', '/analytics']);
 
 it('finds an animal by its ID and computes its age', function () {
-    $pet = Pet::where('ANI_Name', 'Ming')->first();
+    $pet = Pet::where('ANI_Name', 'Persia')->first();
 
-    $this->actingAs($this->viewer)->get('/animals?search=ANI-'.$pet->ANI_ID)->assertSee('Ming');
-    expect($pet->age)->toBe(now()->year - 2021);
+    $this->actingAs($this->viewer)->get('/animals?search=ANI-0010')->assertSee('Persia');
+    expect($pet->ANI_ID)->toBe(10)
+        ->and($pet->age)->toBe(now()->year - 2023);
+    Storage::disk('public')->assertExists($pet->ANI_Photo);
 });
 
 it('creates viewer reports as pending and hides other users reports', function () {
@@ -125,6 +127,6 @@ it('exports analytics as CSV', function () {
 
     $response->assertOk()->assertHeader('Content-Type', 'text/csv; charset=utf-8');
     expect($response->streamedContent())
-        ->toContain('"Total registered animals",13')
+        ->toContain('"Total registered animals",11')
         ->toContain('"Population by species",Cat,7');
 });

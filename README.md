@@ -153,8 +153,8 @@ upd-pawrtal/
 ├── database/
 │   ├── migrations/                          # Tables (see Database Schema)
 │   └── seeders/
-│       ├── DatabaseSeeder.php               # Demo roles, users, animals, health records, reports
-│       └── photos/                          # Demo animal photos copied into storage when seeding
+│       ├── DatabaseSeeder.php               # Roles, users, the 11 campus animals, health records, reports
+│       └── photos/                          # Animal photos copied into storage when seeding
 ├── public/images/                           # Logo and login page image
 ├── resources/
 │   ├── css/app.css                          # Tailwind + shared classes (.card, .btn, .table, ...)
@@ -243,14 +243,14 @@ php artisan key:generate
 
 `.env.example` already uses SQLite and sets `APP_URL=http://upd-pawrtal.test`. If your project folder has a different name (for example `upd-pawrtal-main` from a ZIP download), change `APP_URL` to `http://<your-folder-name>.test`.
 
-### 4. Create the database and load the demo data
+### 4. Create the database and load the data
 
 ```bash
 php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
 php artisan migrate --seed
 ```
 
-This creates all tables, the three roles, the demo accounts, 13 demo animals with photos, health records and reports.
+This creates all tables and loads the team's records: the three roles, 5 accounts, 9 campus locations, 11 animals with photos (Banlag, Brownie, Pol, Chichay, Bantay, Mingming, Choco, Persia, Bruno, Albert and Ilap), 10 health records and 10 reports.
 
 ### 5. Link the photo storage folder
 
@@ -327,7 +327,7 @@ Then run `php artisan migrate:fresh --seed`.
 
 ### Sharing your data with teammates
 
-The database and uploaded photos are **not** in the repository. A fresh clone only gets the demo data from the seeder. To give a teammate the animals, reports and accounts you entered, send them these two items (SQLite only):
+The database and uploaded photos are **not** in the repository. A fresh clone only gets the data built into the seeder. To give a teammate the animals, reports and accounts you entered, send them these two items (SQLite only):
 
 | Copy from your project | To the same place in theirs |
 | --- | --- |
@@ -336,7 +336,7 @@ The database and uploaded photos are **not** in the repository. A fresh clone on
 
 Their project must already be set up (steps 1 to 6 above). Then they run `php artisan migrate` to apply any newer migrations, and their site shows your data. Back up their own `database.sqlite` first if they want to keep it.
 
-Do **not** run `php artisan migrate:fresh --seed` after copying, because it replaces everything with the demo data and deletes the uploaded photos.
+Do **not** run `php artisan migrate:fresh --seed` after copying, because it replaces everything with the seeder data and deletes the uploaded photos.
 
 ---
 
@@ -346,18 +346,19 @@ The seeder creates these accounts. The password for all of them is **`password`*
 
 | Role | Email | Name |
 | --- | --- | --- |
-| Admin | `admin@up.edu.ph` | Juan Dela Cruz |
+| Admin | `admin@up.edu.ph` | Miraz De Castro |
 | Volunteer | `volunteer@up.edu.ph` | Maria Santos |
 | Volunteer | `carlo@up.edu.ph` | Carlo Reyes |
 | Viewer | `viewer@up.edu.ph` | Angela Cruz |
+| Viewer | `mrdecastro@up.edu.ph` | Miraz |
 
-To reset everything back to the demo data at any time:
+To reset everything back to the seeder data at any time:
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-> ⚠️ This deletes **all** data, including uploaded photos, and recreates the demo records.
+> ⚠️ This deletes **all** data, including uploaded photos, and recreates the seeded records.
 
 ---
 
@@ -370,9 +371,9 @@ Show the role-based login page. Mention that self-registered accounts become Vie
 
 ### 2. As a Viewer (`viewer@up.edu.ph`)
 1. **Dashboard**: the summary cards and "My Recent Reports".
-2. **Animal Directory**: search for `ANI-0001` or `Ming`, then filter by species (Cat/Dog), status or location.
-3. Open **Ming's profile**: animal ID, photo, computed age, description, status, location, and whether Ming is vaccinated and neutered.
-4. Click **Report about Ming**, choose a category such as *Sighting*, set the location and time, attach a photo and submit. The report shows as **Pending**.
+2. **Animal Directory**: search for `ANI-0001` or `Banlag`, then filter by species (Cat/Dog), status or location.
+3. Open **Banlag's profile**: animal ID, photo, computed age, description, status, location, and whether Banlag is vaccinated and neutered.
+4. Click **Report about Banlag**, choose a category such as *Sighting*, set the location and time, attach a photo and submit. The report shows as **Pending**.
 5. Open `/analytics` in the address bar to show that Viewers get **403 Forbidden**.
 
 ### 3. As a Volunteer (`volunteer@up.edu.ph`)
@@ -473,7 +474,7 @@ The feature tests in `tests/Feature/` cover login and registration (Breeze), rol
 - **The population trend** counts registrations over time. Animals that leave campus or are deleted are not subtracted from earlier months.
 - **Emails are not sent** by default (`MAIL_MAILER=log`).
 - **Feeding logs, monitoring logs and a campus map**, described in the project proposal, are not implemented.
-- `php artisan migrate:fresh --seed` deletes all uploaded photos, because it rebuilds the demo data from scratch.
+- `php artisan migrate:fresh --seed` deletes all uploaded photos, because it rebuilds the seeder data from scratch.
 
 ---
 
@@ -490,6 +491,6 @@ The feature tests in `tests/Feature/` cover login and registration (Breeze), rol
 
 ## Credits
 
-- Demo animal photos come from **Wikimedia Commons** under CC0, CC BY 2.0 and CC BY-SA 4.0 licenses. Each photo's author and license is listed in [`CREDITS.md`](CREDITS.md).
+- Animal photos (`database/seeders/photos/`) were provided by the project team. See [`CREDITS.md`](CREDITS.md).
 - Login page photo (`public/images/login-hero.jpg`) provided by the project team.
 - Developed for **LIS 161** at the **UP School of Library and Information Studies**, 2nd semester, AY 2025–2026.
